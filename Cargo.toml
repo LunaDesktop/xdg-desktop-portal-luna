@@ -1,0 +1,35 @@
+[package]
+name = "xdg-desktop-portal-luna"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+rust-version = "1.87"
+authors = ["Patryk Szkudlarek / libLuna contributors"]
+description = "Natywny backend portali XDG dla Luny (FileChooser i Settings, bez GTK/GNOME)."
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+libluna-core = { git = "https://github.com/LunaDesktop/libLuna.git", package = "libluna-core", version = "0.1.0" }
+libluna-services = { git = "https://github.com/LunaDesktop/libLuna.git", package = "libluna-services", version = "0.1.0" }
+libluna-i18n = { git = "https://github.com/LunaDesktop/luna-i18n.git", package = "luna-i18n", version = "0.0.9" }
+libluna-render = { git = "https://github.com/LunaDesktop/libLuna.git", package = "libluna-render", version = "0.1.0" }
+libluna-platform = { git = "https://github.com/LunaDesktop/libLuna.git", package = "libluna-platform", version = "0.1.0" }
+libluna-widgets = { git = "https://github.com/LunaDesktop/libLuna.git", package = "libluna-widgets", version = "0.1.0" }
+zbus = { version = "5.12.0", features = ["blocking-api"] }
+async-channel = "2.5"
+image = { version = "0.24.9", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
